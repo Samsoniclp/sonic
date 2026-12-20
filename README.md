@@ -1,2 +1,0 @@
-# sonic
-samsonic trading hub
