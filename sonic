@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Samsonic Forex Academy</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    --bg: #0b1220;
+    --panel: #111c30;
+    --card: #17243a;
+    --green: #00d6a0;
+    --text: #ffffff;
+    --muted: #aab6c8;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+header {
+    background: var(--panel);
+    padding: 17px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--green);
+}
+
+.logo span {
+    color: white;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 10px 13px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+nav button:hover,
+nav button.active {
+    background: #087e66;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    cursor: pointer;
+}
+
+.btn {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    background: var(--green);
+    color: #061a16;
+}
+
+.btn:hover {
+    background: #00f0b3;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--green);
+    color: var(--green);
+}
+
+.btn-outline:hover {
+    background: var(--green);
+    color: #061a16;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.page {
+    display: none;
+    padding: 35px 0;
+}
+
+.page.active {
+    display: block;
+}
+
+.hero {
+    min-height: 380px;
+    padding: 65px 40px;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #123b45, #17243a);
+    display: flex;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    color: #c6d3dc;
+    margin-bottom: 23px;
+}
+
+.tag {
+    color: var(--green);
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+.section-intro {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid #293b55;
+    padding: 24px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--green);
+}
+
+.card h3 {
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.card .btn {
+    margin-top: 8px;
+}
+
+.icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.lesson {
+    background: var(--card);
+    padding: 22px;
+    margin: 15px 0;
+    border-radius: 9px;
+    border-left: 3px solid var(--green);
+}
+
+.lesson h3 {
+    color: var(--green);
+    margin-bottom: 8px;
+}
+
+.price {
+    font-size: 32px;
+    color: var(--green);
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+ul {
+    padding-left: 20px;
+    color: var(--muted);
+    margin: 15px 0;
+}
+
+li {
+    margin: 7px 0;
+}
+
+.highlight {
+    border: 1px solid var(--green);
+}
+
+form {
+    max-width: 500px;
+    background: var(--card);
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 13px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    background: var(--bg);
+    border: 1px solid #41516a;
+    color: white;
+    border-radius: 5px;
+    margin-top: 7px;
+}
+
+form .btn {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.notice {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+footer {
+    background: var(--panel);
+    padding: 30px 6%;
+    text-align: center;
+    color: var(--muted);
+    margin-top: 50px;
+}
+
+footer strong {
+    color: var(--green);
+}
+
+@media(max-width: 750px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    nav button {
+        padding: 9px;
+    }
+
+    .nav-actions {
+        width: 100%;
+    }
+
+    .hero {
+        padding: 40px 22px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        SAMSONIC <span>FX</span>
+    </div>
+
+    <nav>
+        <button class="active" onclick="showPage('home',this)">Home</button>
+        <button onclick="showPage('courses',this)">Courses</button>
+        <button onclick="showPage('membership',this)">Membership</button>
+        <button onclick="showPage('about',this)">About</button>
+    </nav>
+
+    <div class="nav-actions">
+        <button class="btn btn-outline"
+        onclick="showPage('login')">Login</button>
+
+        <button class="btn"
+        onclick="showPage('register')">Join Academy</button>
+    </div>
+
+</header>
+
+<main class="container">
+
+<!-- HOME PAGE -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+        <div class="hero-content">
+
+            <div class="tag">WELCOME TO SAMSONIC FX</div>
+
+            <h1>
+                Master The Markets.
+                <span>Build Your Knowledge.</span>
+            </h1>
+
+            <p>
+                Welcome to Samsonic Forex Academy.
+                Learn Forex trading from the foundations
+                to advanced market analysis through
+                structured lessons and practical exercises.
+            </p>
+
+            <button class="btn"
+            onclick="showPage('register')">
+                Get Started
+            </button>
+
+            <button class="btn btn-outline"
+            onclick="showPage('courses')">
+                Explore Courses
+            </button>
+
+        </div>
+    </div>
+
+    <h2>Explore Our Academy</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">📚</div>
+            <h3>Forex Education</h3>
+            <p>
+                Learn Forex from beginner to advanced level
+                with structured educational materials.
+            </p>
+            <button class="btn"
+            onclick="showPage('courses')">
+                View Courses
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">📊</div>
+            <h3>Practical Training</h3>
+            <p>
+                Understand candlesticks, market structure
+                and technical analysis through exercises.
+            </p>
+            <button class="btn"
+            onclick="showPage('courses')">
+                Start Practising
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">📝</div>
+            <h3>Examinations</h3>
+            <p>
+                Test your knowledge through assessments
+                and interactive Forex quizzes.
+            </p>
+            <button class="btn"
+            onclick="showPage('register')">
+                Join Academy
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎓</div>
+            <h3>Student Development</h3>
+            <p>
+                Develop discipline, analytical thinking
+                and responsible trading habits.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="lesson">
+        <h2>Our Learning Philosophy</h2>
+        <p>
+            Learn first. Practise on demo. Understand risk.
+            Develop discipline before entering live markets.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- COURSES PAGE -->
+
+<section id="courses" class="page">
+
+    <h2>Our Forex Courses</h2>
+
+    <p class="section-intro">
+        Follow our structured learning programme
+        from beginner to advanced level.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">📖</div>
+            <h3>Module 1: Forex Foundations</h3>
+            <p>Lessons 1–5</p>
+            <ul>
+                <li>Introduction to Forex</li>
+                <li>Currency pairs</li>
+                <li>Pips and lot sizes</li>
+                <li>Trading sessions</li>
+                <li>Spread and leverage</li>
+            </ul>
+            <button class="btn"
+            onclick="showPage('register')">
+                Access Course
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🕯️</div>
+            <h3>Module 2: Candlestick Analysis</h3>
+            <p>Lessons 6–10</p>
+            <ul>
+                <li>Candlestick anatomy</li>
+                <li>Bullish and bearish candles</li>
+                <li>Engulfing patterns</li>
+                <li>Pin bars</li>
+                <li>Reversal patterns</li>
+            </ul>
+            <button class="btn"
+            onclick="showPage('register')">
+                Access Course
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">📈</div>
+            <h3>Module 3: Market Structure</h3>
+            <p>Lessons 11–15</p>
+            <ul>
+                <li>Higher highs and higher lows</li>
+                <li>Lower highs and lower lows</li>
+                <li>Break of structure</li>
+                <li>Change of character</li>
+                <li>Consolidation</li>
+            </ul>
+            <button class="btn"
+            onclick="showPage('register')">
+                Access Course
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">📉</div>
+            <h3>Module 4: Technical Analysis</h3>
+            <p>Lessons 16–20</p>
+            <ul>
+                <li>Support and resistance</li>
+                <li>Trendlines</li>
+                <li>Supply and demand</li>
+                <li>Technical indicators</li>
+                <li>Chart analysis</li>
+            </ul>
+            <button class="btn"
+            onclick="showPage('register')">
+                Access Course
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">💹</div>
+            <h3>Module 5: Advanced Concepts</h3>
+            <p>Lessons 21–25</p>
+            <ul>
+                <li>Fair Value Gaps</li>
+                <li>Liquidity</li>
+                <li>Order blocks</li>
+                <li>Market imbalances</li>
+                <li>Trading strategies</li>
+            </ul>
+            <button class="btn"
+            onclick="showPage('register')">
+                Access Course
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🛡️</div>
+            <h3>Module 6: Risk and Psychology</h3>
+            <p>Lessons 26–30</p>
+            <ul>
+                <li>Risk management</li>
+                <li>Position sizing</li>
+                <li>Risk-to-reward ratio</li>
+                <li>Trading psychology</li>
+                <li>Trading discipline</li>
+            </ul>
+            <button class="btn"
+            onclick="showPage('register')">
+                Access Course
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MEMBERSHIP PAGE -->
+
+<section id="membership" class="page">
+
+    <h2>Academy Membership</h2>
+
+    <p class="section-intro">
+        Choose the learning experience that suits your goals.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Free Membership</h3>
+
+            <div class="price">$0</div>
+
+            <ul>
+                <li>Introductory Forex lessons</li>
+                <li>Selected quizzes</li>
+                <li>Basic risk calculator</li>
+                <li>Student account</li>
+                <li>Basic progress tracking</li>
+            </ul>
+
+            <button class="btn"
+            onclick="showPage('register')">
+                Join Free
+            </button>
+        </div>
+
+        <div class="card highlight">
+            <h3>Premium Membership</h3>
+
+            <div class="price">$9.99/month</div>
+
+            <ul>
+                <li>Everything in Free</li>
+                <li>Advanced Forex lessons</li>
+                <li>Full examinations</li>
+                <li>Advanced practical exercises</li>
+                <li>Downloadable materials</li>
+            </ul>
+
+            <button class="btn"
+            onclick="showPage('register')">
+                Explore Premium
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>Mentorship Membership</h3>
+
+            <div class="price">$29.99/month</div>
+
+            <ul>
+                <li>Everything in Premium</li>
+                <li>Group learning sessions</li>
+                <li>Educational workshops</li>
+                <li>Instructor feedback</li>
+                <li>Structured mentorship</li>
+            </ul>
+
+            <button class="btn"
+            onclick="showPage('register')">
+                Explore Mentorship
+            </button>
+        </div>
+
+    </div>
+
+    <p class="notice">
+        Prices are proposed and subject to confirmation.
+        Paid subscriptions are not yet activated.
+    </p>
+
+</section>
+
+
+<!-- ABOUT PAGE -->
+
+<section id="about" class="page">
+
+    <div class="hero">
+        <div class="hero-content">
+
+            <div class="tag">ABOUT OUR INSTITUTION</div>
+
+            <h1>
+                Welcome to
+                <span>Samsonic Forex Academy</span>
+            </h1>
+
+            <p>
+                We are building an international educational
+                platform dedicated to practical Forex
+                knowledge and responsible trading education.
+            </p>
+
+        </div>
+    </div>
+
+    <div class="lesson">
+        <h2>Our Vision</h2>
+        <p>
+            To become a trusted global destination for
+            accessible, practical and responsible
+            Forex education.
+        </p>
+    </div>
+
+    <div class="lesson">
+        <h2>Our Mission</h2>
+        <p>
+            To empower learners worldwide with the
+            knowledge, analytical skills and discipline
+            required to understand financial markets.
+        </p>
+    </div>
+
+    <div class="lesson">
+        <h2>Our Core Values</h2>
+        <ul>
+            <li>Education before profits.</li>
+            <li>Discipline before opportunity.</li>
+            <li>Risk management before trading.</li>
+            <li>Integrity and transparency.</li>
+            <li>Practical learning before live trading.</li>
+        </ul>
+    </div>
+
+</section>
+
+
+<!-- REGISTRATION PAGE -->
+
+<section id="register" class="page">
+
+    <h2>Join Samsonic Forex Academy</h2>
+
+    <p class="section-intro">
+        Begin your Forex learning journey with us.
+    </p>
+
+    <form id="registerForm">
+
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter your full name"
+        required>
+
+        <label>Email Address</label>
+        <input type="email" placeholder="Enter your email"
+        required>
+
+        <label>Country</label>
+        <input type="text" placeholder="Your country"
+        required>
+
+        <label>Choose Membership</label>
+        <select required>
+            <option value="">Select membership</option>
+            <option value="free">Free Student</option>
+            <option value="premium">Premium Student</option>
+            <option value="mentorship">Mentorship Student</option>
+        </select>
+
+        <button type="submit" class="btn">
+            Continue Registration
+        </button>
+
+        <p class="notice">
+            Registration will be activated after we connect
+            the secure backend.
+        </p>
+
+    </form>
+
+</section>
+
+
+<!-- LOGIN PAGE -->
+
+<section id="login" class="page">
+
+    <h2>Student Login</h2>
+
+    <p class="section-intro">
+        Welcome back to Samsonic Forex Academy.
+    </p>
+
+    <form id="loginForm">
+
+        <label>Email Address</label>
+        <input type="email" placeholder="Enter your email"
+        required>
+
+        <label>Password</label>
+        <input type="password" placeholder="Enter password"
+        required>
+
+        <button type="submit" class="btn">
+            Login
+        </button>
+
+        <p class="notice">
+            Secure login will be activated when backend
+            authentication is connected.
+        </p>
+
+    </form>
+
+</section>
+
+</main>
+
+
+<footer>
+
+    <h3><strong>SAMSONIC FX</strong></h3>
+
+    <p>Learn. Practise. Understand. Grow.</p>
+
+    <p>
+        © 2026 Samsonic Forex Academy.
+        All rights reserved.
+    </p>
+
+    <p class="notice">
+        Educational content only. Forex trading involves risk.
+        No profits are guaranteed.
+    </p>
+
+</footer>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+function showPage(page, button) {
+
+    const selectedPage = document.getElementById(page);
+
+    if (!selectedPage) {
+        console.error("Page not found:", page);
+        return;
+    }
+
+    document.querySelectorAll(".page").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    selectedPage.classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    } else {
+        const navButton = document.querySelector(
+            'nav button[onclick*="' + page + '"]'
+        );
+
+        if (navButton) {
+            navButton.classList.add("active");
+        }
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+// TEMPORARY REGISTRATION HANDLER
+
+document.getElementById("registerForm").addEventListener(
+    "submit", function(event) {
+
+        event.preventDefault();
+
+        alert(
+            "The registration interface is ready. " +
+            "We still need to connect the secure database."
+        );
+
+    }
+);
+
+
+// TEMPORARY LOGIN HANDLER
+
+document.getElementById("loginForm").addEventListener(
+    "submit", function(event) {
+
+        event.preventDefault();
+
+        alert(
+            "Student authentication will be activated " +
+            "when we connect the backend."
+        );
+
+    }
+);
+
+</script>
+
+</body>
+</html>
